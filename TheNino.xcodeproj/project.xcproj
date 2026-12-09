@@ -19,6 +19,7 @@
         { "path": "<PRODUCTS>/TheNino.app", "id": "AD45AE5230C0407A0075638F", "type": "wrapper.application", "index": false },
       ],
     },
+    { "kind": "folder", "path": "Services", "target-membership": [ "TheNino" ] },
   ],
   "targets": [
     {
