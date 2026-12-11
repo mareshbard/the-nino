@@ -1,10 +1,3 @@
-//
-//  Onboarding.swift
-//  The Niño
-//
-//  Created by Leticia Gomes on 07/12/26.
-//
-
 import SwiftUI
 
 struct Onboarding: View {
@@ -13,8 +6,8 @@ struct Onboarding: View {
     @State private var viewModel: OnboardingViewModel = OnboardingViewModel()
     
     var body: some View {
-
-
+        
+        
         ZStack {
             Color.background
                 .ignoresSafeArea()
@@ -33,10 +26,10 @@ struct Onboarding: View {
                             SpeakCard(line: viewModel.currentStep.line)
                         }
                         
-                        NavButtons(canGoBack: viewModel.canStepBackward, canGoForward: viewModel.canStepForward, onBack: {viewModel.previous()}, onNext: {viewModel.next()})
+                        NavButtons(canGoBack: viewModel.canStepBackward, canGoForward: viewModel.canStepForward, onBack: {viewModel.previous()}, onNext: {viewModel.next()}, step: viewModel.currentLine)
                             .safeAreaPadding()
                     }
-                   
+                    
                 case .mapInfo:
                     VStack(spacing: 93) {
                         AdaCard(line: viewModel.currentStep.line)
@@ -50,7 +43,7 @@ struct Onboarding: View {
                                     Text("USUALLY HOT")
                                         .font(.caption2)
                                         .foregroundStyle(.black)
-                           
+                                    
                                 }
                                 HStack {
                                     Rectangle()
@@ -62,18 +55,18 @@ struct Onboarding: View {
                                 }
                             }
                         }
-                        NavButtons(canGoBack: viewModel.canStepBackward, canGoForward: viewModel.canStepForward, onBack: {viewModel.previous()}, onNext: {viewModel.next()})
+                        NavButtons(canGoBack: viewModel.canStepBackward, canGoForward: viewModel.canStepForward, onBack: {viewModel.previous()}, onNext: {viewModel.next()}, step: viewModel.currentLine)
                     }
-
-                
-                .safeAreaPadding()
-                
+                    
+                    
+                    .safeAreaPadding()
+                    
+                }
             }
+            
         }
-
-        }
-    
-
+        
+        
         
     }
 }

@@ -11,7 +11,7 @@ import SwiftUI
 struct The_Nin_oApp: App {
     var body: some Scene {
         WindowGroup {
-            Onboarding()
+            MapDrawView()
         }
     }
 }
