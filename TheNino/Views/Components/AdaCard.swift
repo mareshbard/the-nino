@@ -17,11 +17,11 @@ struct AdaCard: View {
             ZStack {
                 HStack(alignment: .center) {
             
-                    Image("ada-card")
-                        .frame(maxWidth: 50, maxHeight: 50)
+                    Image("rounded-ada")
+                        .resizable()
+                        .frame(maxWidth: 60, maxHeight: 60)
                         .foregroundStyle(.white)
-                        .scaledToFill()
-                        .clipShape(Circle())
+
                     Spacer()
                     Text(line)
                         .foregroundStyle(.black)

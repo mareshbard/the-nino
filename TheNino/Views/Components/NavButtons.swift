@@ -5,7 +5,7 @@ struct NavButtons: View {
     var canGoForward: Bool
     let onBack: () -> Void
     let onNext: () -> Void
-    
+    var step: Int
     var body: some View {
 
         
@@ -20,7 +20,15 @@ struct NavButtons: View {
             .controlSize(.large)
             .bold()
             Spacer()
-            
+            HStack {
+                ForEach(0...5, id: \.self) { num in
+                    Circle()
+                        .frame(maxWidth: 7, maxHeight: 7)
+                        .foregroundStyle(step == num ? Color.darkBlue : Color.coldBlue.opacity(0.6))
+                }
+               
+            }
+            Spacer()
             Button(action: onNext) {
                 Image(systemName: "chevron.forward")
             }
@@ -31,6 +39,7 @@ struct NavButtons: View {
             .controlSize(.large)
             .bold()
         }
+        
     }
 }
 
