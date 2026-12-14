@@ -18,8 +18,6 @@ struct Step {
         Step(line: "We lost our old records, we only have the titles of the events.", imageName: "worried-ada", stage: .mapInfo),
         Step(line: "Please help us find out which place the event occurred", imageName: "worried-ada", stage: .mapInfo),
     ]
-    
-    
 }
 
 

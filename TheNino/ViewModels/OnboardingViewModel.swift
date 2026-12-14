@@ -1,15 +1,19 @@
 import Foundation
 import Observation
+import SwiftUI
 
 @MainActor
 @Observable
 
 final class OnboardingViewModel {
-    
+
     var steps: [Step]
     var shouldGoToInfo: Bool = false
     var currentLine: Int = 0
-    
+    var didShowInfo: Bool {
+        get {UserDefaults.standard.bool(forKey: "didShowView")}
+        set{UserDefaults.standard.set(newValue, forKey: "didShowInfo")}
+    }
     var canStepForward: Bool {
         return currentLine < steps.count - 1
     }
@@ -24,6 +28,9 @@ final class OnboardingViewModel {
         
         if currentLine >= 1 {
             shouldGoToInfo = true
+        }
+        if currentLine == steps.count - 1 {
+            didShowInfo = true
         }
         currentLine+=1
     }

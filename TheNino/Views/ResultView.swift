@@ -1,10 +1,13 @@
 import SwiftUI
 
 struct ResultView: View {
+    @Environment(\.dismiss) private var dismiss
+    var onNext: () -> Void
     var correctArea: Int
     var status: Bool {
         return correctArea >= 60
     }
+    
     var body: some View {
         VStack(spacing: 34) {
             HStack {
@@ -25,6 +28,9 @@ struct ResultView: View {
             Text("O Pacífico mais quente altera a circulação da atmosfera. Em partes do Norte e do Nordeste, isso pode reduzir a chuva. Com menos chuva, rios e reservatórios recebem menos água.")
             Button {
                 
+                onNext()
+                dismiss()
+                
             } label: {
                 Text("Finish")
                     .frame(maxWidth: .infinity)
@@ -38,5 +44,5 @@ struct ResultView: View {
 }
 
 #Preview {
-    ResultView(correctArea: 63)
+//    ResultView(correctArea: 63)
 }

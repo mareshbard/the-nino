@@ -9,9 +9,18 @@ import SwiftUI
 
 @main
 struct The_Nin_oApp: App {
+    @AppStorage("didShowInfo") var didShowInfo: Bool  = false
+    @AppStorage("canShowTips") var canShowTips: Bool  = false
     var body: some Scene {
         WindowGroup {
-            MapDrawView()
+            if canShowTips {
+                TipCard()
+            } else if didShowInfo {
+                MapDrawView()
+            } else {
+                Onboarding()
+            }
         }
     }
 }
+

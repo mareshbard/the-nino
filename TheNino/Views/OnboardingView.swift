@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct Onboarding: View {
-    
     @State var currentLine = 0
     @State private var viewModel: OnboardingViewModel = OnboardingViewModel()
     
@@ -55,10 +54,20 @@ struct Onboarding: View {
                                 }
                             }
                         }
-                        NavButtons(canGoBack: viewModel.canStepBackward, canGoForward: viewModel.canStepForward, onBack: {viewModel.previous()}, onNext: {viewModel.next()}, step: viewModel.currentLine)
+                        
+                        if viewModel.currentLine == viewModel.steps.count - 1 {
+                            Button {
+                                viewModel.didShowInfo = true
+                            } label: {
+                                Text("Go to map")
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.large)
+                        } else {
+                            NavButtons(canGoBack: viewModel.canStepBackward, canGoForward: viewModel.canStepForward, onBack: {viewModel.previous()}, onNext: {viewModel.next()}, step: viewModel.currentLine)
+                        }
                     }
-                    
-                    
                     .safeAreaPadding()
                     
                 }
