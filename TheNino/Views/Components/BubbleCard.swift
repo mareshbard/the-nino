@@ -1,10 +1,3 @@
-//
-//  SpeakCard.swift
-//  The Niño
-//
-//  Created by Leticia Gomes on 07/12/26.
-//
-
 import SwiftUI
 
 struct SpeakCard: View {
@@ -16,22 +9,26 @@ struct SpeakCard: View {
             triangle()
                 .frame(width: 32, height: 36)
                 .foregroundStyle(Color("green-earth"))
-            
-            ZStack(alignment: .center) {
-                Rectangle()
-                    .foregroundStyle(Color("green-earth"))
-                    .frame(width: 375, height: 76)
-                    .cornerRadius(12)
                 
                 Text(line)
                     .foregroundStyle(.black)
                     .font(.subheadline)
-                    .frame(width: 375, height: 76) // TODO: Deixar dinamico
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 16)
+                    .frame(maxWidth: .infinity, minHeight: 76)
+                    .background(
+                        RoundedRectangle(cornerRadius: 12)
+                            .fill(Color.greenEarth)
+                    )
             }
+        .padding(.horizontal)
         }
     }
-}
+
 
 #Preview {
-    SpeakCard(line: "hello there")
+    SpeakCard(line: "hello there jfjkfjsjsjkjksdfjsjkfjksfjdsjjdsjfjd")
 }
+

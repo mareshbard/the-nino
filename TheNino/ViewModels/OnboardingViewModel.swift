@@ -23,7 +23,7 @@ final class OnboardingViewModel {
     var currentStep: Step {
         return steps[currentLine]
     }
-    
+
     func next() {
         
         if currentLine >= 1 {

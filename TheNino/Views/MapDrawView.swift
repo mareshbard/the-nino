@@ -9,9 +9,12 @@ struct MapDrawView: View {
     @AppStorage("canShowTips") var canShowTips = false
     
     var body: some View {
+    ZStack{
+        Color.background
+            .ignoresSafeArea()
         VStack(spacing: 16) {
             Text(viewModel.currentNews)
-            
+                .foregroundStyle(Color.black)
             ZStack(alignment: .bottomTrailing) {
                 GeometryReader { geo in
                     
@@ -33,7 +36,7 @@ struct MapDrawView: View {
                             p.move(to: first)
                             for pt in viewModel.pontosDesenhados.dropFirst() {p.addLine(to: pt)}
                         }
-                        .stroke(Color.hotOrange, style: StrokeStyle(lineWidth: 10, lineCap: .round, lineJoin: .round))
+                        .stroke(viewModel.currentColor, style: StrokeStyle(lineWidth: 10, lineCap: .round, lineJoin: .round))
                     }
                     .contentShape(Rectangle())
                     .gesture(DragGesture(minimumDistance: 0)
@@ -60,6 +63,7 @@ struct MapDrawView: View {
                                 Image(systemName: "pencil")
                             }
                             .buttonStyle(.borderedProminent)
+                            .tint(viewModel.currentColor)
                             Button {
                                 if viewModel.pontosDesenhados.count > 10 {
                                     viewModel.pontosDesenhados.removeSubrange(viewModel.pontosDesenhados.count - 10...viewModel.pontosDesenhados.count - 1)
@@ -71,8 +75,9 @@ struct MapDrawView: View {
                             }
                             .buttonStyle(.bordered)
                             .disabled(!(viewModel.pontosDesenhados.count > 1))
+                            .tint(Color.darkBlue)
                         }
-                        .tint(Color.darkBlue)
+                        
                         .controlSize(.large)
                         .padding(.bottom, 104)
                 
@@ -90,6 +95,7 @@ struct MapDrawView: View {
                 .disabled(!(viewModel.pontosDesenhados.count > 1))
             
         }
+    }
         .onChange(of: viewModel.endgame) { endgame in
             if endgame {
                 canShowTips = true
@@ -98,7 +104,7 @@ struct MapDrawView: View {
         }
         .safeAreaPadding()
         .sheet(isPresented: $viewModel.showResult){
-            ResultView(onNext: {viewModel.next()}, correctArea: viewModel.precisao)
+            ResultView(onNext: {viewModel.next()}, correctArea: viewModel.precisao, textResult: viewModel.currentResult)
                 .presentationDetents([.height(379)])
                 .presentationBackground(Color(.systemBackground))
         }

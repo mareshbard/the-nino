@@ -39,7 +39,7 @@ struct NavButtons: View {
             .controlSize(.large)
             .bold()
         }
-        
+        .frame(alignment: .bottom)
     }
 }
 

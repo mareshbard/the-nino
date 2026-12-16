@@ -7,38 +7,43 @@ struct ResultView: View {
     var status: Bool {
         return correctArea >= 60
     }
-    
+    var textResult: String
     var body: some View {
-        VStack(spacing: 34) {
-            HStack {
-                VStack {
-                    Text("\(correctArea)%")
-                        .font(.title)
-                    Text("correct area")
+        ScrollView {
+            VStack(spacing: 34) {
+                HStack {
+                    VStack {
+                        Text("\(correctArea)%")
+                            .font(.title)
+                        Text("correct area")
+                    }
+                    .foregroundStyle(status ? Color.greenEarth : Color.hotOrange)
+                    Spacer()
+                    Text(status ? "APPROVED" : "ALMOST")
+                        .foregroundStyle(.black)
+                        .padding(.horizontal)
+                        .padding(.vertical, 5)
+                        .background(status ? Color.greenEarth : Color.hotOrange.opacity(0.7))
+                        .cornerRadius(12)
+                        .font(.footnote)
                 }
-                .foregroundStyle(status ? Color.greenEarth : Color.hotOrange)
-                Spacer()
-                Text(status ? "APPROVED" : "ALMOST")
-                    .padding(.horizontal)
-                    .padding(.vertical, 5)
-                    .background(status ? Color.greenEarth : Color.hotOrange.opacity(0.7))
-                    .cornerRadius(12)
-                    .font(.footnote)
+                Text(textResult)
             }
-            Text("O Pacífico mais quente altera a circulação da atmosfera. Em partes do Norte e do Nordeste, isso pode reduzir a chuva. Com menos chuva, rios e reservatórios recebem menos água.")
+            .padding()
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom) {
             Button {
-                
                 onNext()
                 dismiss()
-                
             } label: {
-                Text("Finish")
+                Text("Continue")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
+            .padding()
         }
-        .safeAreaPadding()
     }
         
 }
